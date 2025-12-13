@@ -18,9 +18,12 @@ public class RequestCallbackController {
     public String submitCallback(@RequestBody CallbackRequestDto dto) {
 
         callbackService.submitCallback(
-                dto.getFullName(),
+                dto.getFirstName(),
+                dto.getLastName(),
                 dto.getEmail(),
                 dto.getPhone(),
+                dto.getNoOfPassengers(),
+                dto.getTravelDate(),
                 dto.getMessage(),
                 dto.getPackageId()
         );

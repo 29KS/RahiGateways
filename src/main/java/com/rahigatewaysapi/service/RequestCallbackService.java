@@ -17,9 +17,12 @@ public class RequestCallbackService {
     private PackageRepository packageRepo;
 
     public RequestCallback submitCallback(
-            String fullName,
+            String firstName,
+            String lastName,
             String email,
             String phone,
+            Integer noOfPassengers,
+            java.time.LocalDate travelDate,
             String message,
             String packageId
     ) {
@@ -27,16 +30,15 @@ public class RequestCallbackService {
                 .orElseThrow(() -> new RuntimeException("Package not found"));
 
         RequestCallback rc = new RequestCallback();
-        rc.setFullName(fullName);
+        rc.setFirstName(firstName);
+        rc.setLastName(lastName);
         rc.setEmail(email);
         rc.setPhone(phone);
+        rc.setNoOfPassengers(noOfPassengers);
+        rc.setTravelDate(travelDate);
         rc.setMessage(message);
         rc.setPkg(pkg);
 
-        requestCallbackRepo.save(rc);
-
-        // Email functionality removed
-
-        return rc;
+        return requestCallbackRepo.save(rc);
     }
 }
